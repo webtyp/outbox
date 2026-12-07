@@ -7,7 +7,7 @@ require (
 	webtyp.com/ddl v0.0.59
 	webtyp.com/model v0.2.30
 	webtyp.com/orm v0.12.45
-	webtyp.com/storage v0.2.8
+	webtyp.com/storage v0.2.9
 	webtyp.com/time v0.6.8
 )
 
