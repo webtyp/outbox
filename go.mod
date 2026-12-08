@@ -22,6 +22,6 @@ require (
 	webtyp.com/fmt v1.0.4 // indirect
 	webtyp.com/json v0.5.40 // indirect
 	webtyp.com/msgtype v0.1.2 // indirect
-	webtyp.com/router v0.5.20 // indirect
+	webtyp.com/router v0.5.22 // indirect
 	webtyp.com/securityevent v0.0.2 // indirect
 )
