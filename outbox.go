@@ -69,7 +69,7 @@ func New(db *orm.DB, ids model.IDGenerator, now func() time.Nano) (*Outbox, erro
 
 	m := &Mutation{}
 	qb := db.Query(m).OrderBy(Mutation_.Seq).Desc().Limit(1)
-	_, err := ReadOneMutation(qb, m)
+	err := qb.ReadOne()
 	if err != nil && !orm.IsNotFound(err) {
 		return nil, err
 	}
@@ -102,7 +102,7 @@ func (o *Outbox) Enqueue(e Entry) (id string, err error) {
 			Where(Mutation_.State).Eq(string(StatePending)).
 			Limit(1)
 
-		_, err = ReadOneMutation(qb, existing)
+		err = qb.ReadOne()
 		if err != nil {
 			if orm.IsNotFound(err) {
 				existing = nil
@@ -170,7 +170,7 @@ func (o *Outbox) Deliver(s Sender) (Report, error) {
 			OrderBy(Mutation_.Seq).Asc().
 			Limit(1)
 
-		_, err := ReadOneMutation(qb, m)
+		err := qb.ReadOne()
 		if err != nil {
 			o.mu.Unlock()
 			if orm.IsNotFound(err) {
@@ -256,7 +256,8 @@ func (o *Outbox) RetryNow() error {
 	defer o.mu.Unlock()
 
 	qb := o.db.Query(&Mutation{}).Where(Mutation_.State).Eq(string(StatePending))
-	list, err := ReadAllMutation(qb)
+	var list MutationList
+	err := qb.ReadList(&list)
 	if err != nil {
 		return err
 	}
@@ -278,7 +279,8 @@ func (o *Outbox) Pending() (int, error) {
 	defer o.mu.Unlock()
 
 	qb := o.db.Query(&Mutation{}).Where(Mutation_.State).Eq(string(StatePending))
-	list, err := ReadAllMutation(qb)
+	var list MutationList
+	err := qb.ReadList(&list)
 	if err != nil {
 		return 0, err
 	}
@@ -293,7 +295,8 @@ func (o *Outbox) Rejected() ([]Mutation, error) {
 		Where(Mutation_.State).Eq(string(StateRejected)).
 		OrderBy(Mutation_.Seq).Asc()
 
-	list, err := ReadAllMutation(qb)
+	var list MutationList
+	err := qb.ReadList(&list)
 	if err != nil {
 		return nil, err
 	}
@@ -311,7 +314,7 @@ func (o *Outbox) Dismiss(id string) error {
 
 	m := &Mutation{}
 	qb := o.db.Query(m).Where(Mutation_.Id).Eq(id).Limit(1)
-	_, err := ReadOneMutation(qb, m)
+	err := qb.ReadOne()
 	if err != nil {
 		if orm.IsNotFound(err) {
 			return errOnlyRejected
@@ -334,7 +337,8 @@ func (o *Outbox) Redeliver(since time.Nano) (int, error) {
 		Where(Mutation_.State).Eq(string(StateDelivered)).
 		Where(Mutation_.DeliveredAt).Gte(since)
 
-	list, err := ReadAllMutation(qb)
+	var list MutationList
+	err := qb.ReadList(&list)
 	if err != nil {
 		return 0, err
 	}
@@ -368,7 +372,8 @@ func (o *Outbox) Prune(before time.Nano) (int, error) {
 		Where(Mutation_.State).Eq(string(StateDelivered)).
 		Where(Mutation_.DeliveredAt).Lt(before)
 
-	list, err := ReadAllMutation(qb)
+	var list MutationList
+	err := qb.ReadList(&list)
 	if err != nil {
 		return 0, err
 	}

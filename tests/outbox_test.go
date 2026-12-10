@@ -101,7 +101,8 @@ func TestOutbox_Order(t *testing.T) {
 	rep, err := ob.Deliver(sender)
 	if err != nil {
 		qb := db.Query(&outbox.Mutation{}).Where(outbox.Mutation_.State).Eq("pending")
-		list, _ := outbox.ReadAllMutation(qb)
+		var list outbox.MutationList
+		_ = qb.ReadList(&list)
 		for _, v := range list {
 			t.Logf("Pending: %+v", v)
 		}
@@ -149,7 +150,7 @@ func TestOutbox_RetryBlocksOrder(t *testing.T) {
 	bMut := &outbox.Mutation{}
 	// mem engine doesn't compare []byte payload properly in Where, using Id instead since we inserted B second it has id2
 	qb := db.Query(bMut).Where(outbox.Mutation_.Id).Eq("id2")
-	outbox.ReadOneMutation(qb, bMut)
+	qb.ReadOne()
 	if bMut.Attempts != 1 {
 		t.Errorf("Expected B attempts to be 1, got %d", bMut.Attempts)
 	}
@@ -192,7 +193,7 @@ func TestOutbox_BackoffCaps(t *testing.T) {
 	// Fast-forward many retries
 	aMut := &outbox.Mutation{}
 	qb := db.Query(aMut).Where(outbox.Mutation_.Id).Eq("id1")
-	outbox.ReadOneMutation(qb, aMut)
+	qb.ReadOne()
 
 	aMut.Attempts = 50
 	aMut.NextAttemptAt = *clock
@@ -200,7 +201,7 @@ func TestOutbox_BackoffCaps(t *testing.T) {
 
 	ob.Deliver(sender)
 
-	outbox.ReadOneMutation(qb, aMut)
+	qb.ReadOne()
 	diff := aMut.NextAttemptAt - *clock
 	if diff != time.Nano(60000000000) {
 		t.Errorf("Expected 60s backoff, got %d", diff)
@@ -342,7 +343,8 @@ func TestOutbox_Prune(t *testing.T) {
 	}
 
 	qb := db.Query(&outbox.Mutation{})
-	list, _ := outbox.ReadAllMutation(qb)
+	var list outbox.MutationList
+	_ = qb.ReadList(&list)
 	if len(list) != 1 {
 		t.Errorf("Expected 1 mutation remaining, got %d", len(list))
 	}
@@ -369,7 +371,7 @@ func TestOutbox_Restart(t *testing.T) {
 	m := &outbox.Mutation{}
 	// mem engine doesn't compare []byte payload properly in Where, using Id instead since we inserted 3rd mutation it has id3
 	qb := db.Query(m).Where(outbox.Mutation_.Id).Eq("id3")
-	outbox.ReadOneMutation(qb, m)
+	qb.ReadOne()
 
 	if m.Seq != 3 {
 		t.Errorf("Expected Seq 3, got %d", m.Seq)
@@ -437,14 +439,14 @@ func TestOutbox_RetryDelayDoublesUntilCap(t *testing.T) {
 
 		mutation := &outbox.Mutation{}
 		query := db.Query(mutation).Where(outbox.Mutation_.Id).Eq("id1")
-		outbox.ReadOneMutation(query, mutation)
+		query.ReadOne()
 		mutation.Attempts = c.attemptsBefore
 		mutation.NextAttemptAt = *clock
 		db.UpdateFields(mutation, []string{outbox.Mutation_.Attempts, outbox.Mutation_.NextAttemptAt}, orm.Eq(outbox.Mutation_.Id, mutation.Id))
 
 		ob.Deliver(sender)
 
-		outbox.ReadOneMutation(query, mutation)
+		query.ReadOne()
 		if got := mutation.NextAttemptAt - *clock; got != c.want {
 			t.Errorf("attempts before %d: next attempt in %d, want %d", c.attemptsBefore, got, c.want)
 		}
