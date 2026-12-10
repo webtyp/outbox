@@ -8,7 +8,7 @@ var MutationModel = model.Definition{
 		{Name: "id", Type: model.Text(), DB: &model.FieldDB{PK: true}},
 		{Name: "seq", Type: model.Int(), NotNull: true},
 		{Name: "op", Type: model.Text(), NotNull: true},
-		{Name: "payload", Type: model.Blob()},
+		{Name: "payload", Type: model.Blob(), DB: &model.FieldDB{EncryptedOnDevice: true}},
 		{Name: "coalesce", Type: model.Text()},
 		{Name: "state", Type: model.Text(), NotNull: true},
 		{Name: "attempts", Type: model.Int(), NotNull: true},
