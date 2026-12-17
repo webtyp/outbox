@@ -1,9 +1,13 @@
-webtyp.com/backoff v0.2.0 h1:XEiTU+GmSDODr0hIy/TdSGo3W7hZACy0mZNGMHisFhs=
-webtyp.com/backoff v0.2.0/go.mod h1:Uq1M0sRaizOBbQxcFpWfb2+3P5ClnlkzlVUoHE6Mw1E=
+webtyp.com/backoff v0.2.4 h1:/F0PzzSl6JLUP7WEK1YMcnKsUUON63uisojUK/zqJUQ=
+webtyp.com/backoff v0.2.4/go.mod h1:jWPexrXS7FOrcEzP2RYGhH46o2qjci3OaM96sfz2wJw=
+webtyp.com/base64 v0.0.6 h1:Tkr9Y/s3RLa6yuatk5Tdwdc90NhDP6pNYO1HQG9iIHM=
+webtyp.com/base64 v0.0.6/go.mod h1:wH2ocJ0rKbTo34XLsDryH9STDu0Jm2gQXasjh5wDwEw=
 webtyp.com/calendar v0.1.0 h1:lI0i74Ghee+fnYDx2P6XFJQKLyJKTeQbg4eT9IK8980=
 webtyp.com/calendar v0.1.0/go.mod h1:lHsVxVDpLBAGKovlPew9d5c0YiMoNQxfUHG8OfXDhHk=
 webtyp.com/crud v0.0.49 h1:abz19CnPgBXxyjqznycukpnrLgMwv4AdSwtqzVKWrCs=
 webtyp.com/crud v0.0.49/go.mod h1:a1uxihB8CmEl/EaH8PqCaAykM9KEr66w5u3JORP5tw0=
+webtyp.com/crypto v0.0.34 h1:yfPEGwyEThX4zvSZJVfYPTx5CfoVrbC+LQRznDGru/Y=
+webtyp.com/crypto v0.0.34/go.mod h1:shEARoNjC8yQ3uT3tW1IPlVFzv7eUinxnFBco8n6V1g=
 webtyp.com/ddl v0.0.65 h1:aqd/DSfBLPpGFv7RgivvD17OkhnB36F3jO8JGN4ybDk=
 webtyp.com/ddl v0.0.65/go.mod h1:RkY+AmT6ZlYay4IAT5PGeLvD2vQMa1Pan1xyNd+SWMU=
 webtyp.com/definitioncheck v0.0.17 h1:rMACNHywCs/QlMN3E6rmcrE4xgfTOOd3LFL6YpTuiKU=

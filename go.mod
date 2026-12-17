@@ -3,7 +3,7 @@ module webtyp.com/outbox
 go 1.26.8
 
 require (
-	webtyp.com/backoff v0.2.0
+	webtyp.com/backoff v0.2.4
 	webtyp.com/ddl v0.0.65
 	webtyp.com/model v0.2.35
 	webtyp.com/orm v0.12.66
@@ -12,8 +12,10 @@ require (
 )
 
 require (
+	webtyp.com/base64 v0.0.6 // indirect
 	webtyp.com/calendar v0.1.0 // indirect
 	webtyp.com/crud v0.0.49 // indirect
+	webtyp.com/crypto v0.0.34 // indirect
 	webtyp.com/definitioncheck v0.0.17 // indirect
 	webtyp.com/escape v0.1.0 // indirect
 	webtyp.com/events v0.1.22 // indirect
