@@ -4,17 +4,17 @@ go 1.26.8
 
 require (
 	webtyp.com/backoff v0.2.5
-	webtyp.com/ddl v0.0.67
+	webtyp.com/ddl v0.0.68
 	webtyp.com/model v0.2.36
 	webtyp.com/orm v0.12.77
-	webtyp.com/storage v0.2.15
+	webtyp.com/storage v0.2.16
 	webtyp.com/time v0.6.8
 )
 
 require (
 	webtyp.com/base64 v0.0.6 // indirect
 	webtyp.com/calendar v0.1.1 // indirect
-	webtyp.com/crud v0.0.54 // indirect
+	webtyp.com/crud v0.0.55 // indirect
 	webtyp.com/crypto v0.0.34 // indirect
 	webtyp.com/definitioncheck v0.0.18 // indirect
 	webtyp.com/escape v0.1.0 // indirect
